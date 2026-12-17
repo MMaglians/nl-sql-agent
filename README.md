@@ -42,6 +42,7 @@ flowchart LR
 Design choices are explained in [DECISIONS.md](DECISIONS.md).
 
 Threat model: [docs/threat_model.md](docs/threat_model.md). AI Act readiness: [docs/ai_act_readiness.md](docs/ai_act_readiness.md).
+Case study: [English](docs/case_study.en.md) · [Italiano](docs/case_study.it.md).
 
 ## Results
 

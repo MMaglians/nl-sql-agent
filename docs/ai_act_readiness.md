@@ -2,6 +2,8 @@
 
 Self-assessment written on 2026-11-20 against Regulation (EU) 2024/1689 as amended by the Digital Omnibus on AI, Regulation (EU) 2026/1744 (in force since 27 July 2026). A structured exercise for a portfolio project, **not legal advice**.
 
+Updated on 2026-12-17: Art. 50(2) row and recommendation 2, because the 2 December 2026 date has passed.
+
 ## 1. System and intended purpose
 - **What it does:** turns questions in Italian into SQL `SELECT` queries on a healthcare database and answers with the numbers and the query used.
 - **Intended purpose:** aggregate descriptive statistics for analysts (counts, averages, costs, durations). **Not** for decisions about individual patients: no diagnosis, treatment, triage, prioritisation or eligibility for care.
@@ -31,7 +33,7 @@ A deployer who changes the intended purpose, for example to decide on individual
 | Obligation | Applies from | Status |
 |---|---|---|
 | Art. 50(1): tell users they are interacting with AI | 2 August 2026 | **Done in v0.2.0:** notice at the start of the chat |
-| Art. 50(2): machine-readable marking of generated text | 2 December 2026 for systems already on the market | **Open:** applicability to internal analytical answers to be assessed with a legal advisor |
+| Art. 50(2): machine-readable marking of synthetic content, including text | 2 August 2026. The transition to 2 December 2026 covers only systems placed on the market before 2 August 2026 | **Open, date passed.** First release v0.1.0 on 2026-11-13, so as I read it no transition period applies. Whether text answers built from query results are in scope is unresolved: to be assessed with a legal advisor. An open-source licence does not exempt Art. 50 systems (Art. 2(12)) |
 | Art. 4: measures to support AI literacy | in force (amended by the Omnibus) | README states limits and that the approver must read SQL; a deployer would need short training |
 | GDPR (not AI Act): health data are a special category (Art. 9), DPIA (Art. 35) | already applicable | Not triggered: synthetic data. Blocking before any real data |
 
@@ -53,6 +55,6 @@ Not required for this class, but the design already covers the same ground:
 
 ## 7. Recommendations
 1. Keep the intended purpose and the excluded uses in the README and in any contract with a deployer.
-2. Assess Art. 50(2) with a legal advisor before any distribution after 2 December 2026.
+2. Assess Art. 50(2) with a legal advisor before any further distribution: the 2 December 2026 date has passed and no transition period applies to this system.
 3. Before real data: DPIA, a data-processing agreement or a local model, and a minimum group size for answers (threat model T7, T11).
 4. Train approvers to read SQL, and log approvals (T9).
