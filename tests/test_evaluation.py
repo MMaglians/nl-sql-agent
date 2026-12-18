@@ -13,6 +13,7 @@ def test_numbers_match_up_to_rounding():
     assert values_match(8852.7812, 8852.78)
     assert values_match(68.1534, 68.2)
     assert not values_match(62, 49)
+    assert not values_match(7541, 7548)
     assert values_match("Middlesex County", " middlesex county")
 
 
