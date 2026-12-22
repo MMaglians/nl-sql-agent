@@ -2,7 +2,6 @@
 import math
 from statistics import median
 
-
 def wilson(successes: int, n: int, z: float = 1.96) -> tuple[float, float]:
     """95% Wilson interval for a proportion."""
     if n == 0:
@@ -14,10 +13,10 @@ def wilson(successes: int, n: int, z: float = 1.96) -> tuple[float, float]:
 
 
 def values_match(gold, got) -> bool:
-    """Integers match exactly, decimals up to rounding to one digit; text ignoring case and spaces."""
+    """Numbers match when equal at two decimals; text ignoring case and spaces."""
     numbers = (int, float)
     if isinstance(gold, numbers) and isinstance(got, numbers):
-        return math.isclose(gold, got, rel_tol=0, abs_tol=0.05)
+        return round(gold, 2) == round(got, 2)
     if gold is None or got is None:
         return gold is got
     return str(gold).strip().lower() == str(got).strip().lower()
