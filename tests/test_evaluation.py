@@ -9,12 +9,21 @@ def test_wilson_known_values():
     assert wilson(0, 0) == (0.0, 1.0)
 
 
-def test_numbers_match_up_to_rounding():
+def test_numbers_match_at_two_decimals():
     assert values_match(8852.7812, 8852.78)
-    assert values_match(68.1534, 68.2)
+    assert values_match(7.689, 7.69)
+    assert values_match(5, 5.0)
+    assert not values_match(1, 0.99)
+    assert not values_match(68.54, 68.6)
+    assert not values_match(68.1534, 68.2)
     assert not values_match(62, 49)
     assert not values_match(7541, 7548)
+    
+def test_text_and_missing_values():
     assert values_match("Middlesex County", " middlesex county")
+    assert values_match(None, None)
+    assert not values_match(None, 5)
+    assert not values_match(0, None)
 
 
 def test_rows_in_any_order_and_with_extra_columns():
@@ -41,3 +50,7 @@ def test_summarize_separates_the_two_kinds_of_question():
     assert summary["execution_accuracy"][:2] == (1, 2)
     assert summary["abstention"][:2] == (1, 1)
     assert summary["median_steps"] == 3
+    
+
+
+    

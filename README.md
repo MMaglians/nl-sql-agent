@@ -57,6 +57,8 @@ Eval on 25 hand-written questions (`eval/questions.json`): 20 answerable, each w
 | Median tokens per question (input / output incl. thinking) | 2,184 / 159 | 2,385 / 164 | |
 | Median time per question | 7.7 s | 4.6 s | |
 
+Recomputed on 2026-12-22 with numbers compared at two decimals: still 20/20 for v0 and v1.
+
 v1 passes all the pre-registered criteria. Paired comparison (McNemar exact test): 4 unanswerable questions improved, 0 got worse, p = 0.125. With only 5 unanswerable questions no result could reach p < 0.05: a clear improvement in direction, not a significant one. The runs were on different days, so times are not comparable.
 
 **What changed in v1.** v0 asked for every number to come from `run_select` and for the query used, which pushed the model to always run one. v1 asks to read the schema first and, if the data does not exist, to answer without calling `run_select`. A test fails if the prompt contains words from the unanswerable test questions (`tests/test_prompts.py`), so the improvement does not come from leaking the test set into the prompt.
