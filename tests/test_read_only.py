@@ -63,8 +63,38 @@ def test_slow_query_is_stopped(db_path):
 def test_too_long_query_is_refused(db_path):
     with pytest.raises(QueryRejected):
         run_select(db_path, "SELECT 1 " + " " * 5000)
-        
-        
+
+
+LIMIT = 4000  # deliberately not imported from read_only: the test pins the value
+
+
+def _query_of_length(n: int) -> str:
+    # "SELECT '" (8) + (n - 9) x + "'" (1) = n characters, no whitespace at the edges
+    return "SELECT '" + "x" * (n - 9) + "'"
+
+
+def test_query_of_exactly_4000_chars_runs(db_path):
+    sql = _query_of_length(LIMIT)
+    assert len(sql) == LIMIT
+    assert run_select(db_path, sql)["rows"] == [["x" * (LIMIT - 9)]]
+
+
+def test_query_of_4001_chars_is_refused(db_path):
+    sql = _query_of_length(LIMIT + 1)
+    assert len(sql) == LIMIT + 1 and sql == sql.strip()
+    with pytest.raises(QueryRejected, match="4000"):
+        run_select(db_path, sql)
+
+
+@pytest.mark.parametrize("pad", ["leading", "trailing"])
+def test_limit_counts_surrounding_whitespace(db_path, pad):
+    # 4000 characters after strip, 4001 raw: must be refused.
+    core = _query_of_length(LIMIT)
+    sql = " " + core if pad == "leading" else core + " "
+    assert len(sql) == LIMIT + 1 and len(sql.strip()) == LIMIT
+    with pytest.raises(QueryRejected, match="4000"):
+        run_select(db_path, sql)
+
 
 
 def test_connection_is_read_only_even_without_the_authorizer(db_path):
